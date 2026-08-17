@@ -1,0 +1,103 @@
+{
+  "id": "s5",
+  "label": "S5",
+  "timestamp": "2024-01-29T00:00:00Z",
+  "parent_ids": ["s4"],
+  "branch": "main",
+  "verbosity": "V1",
+  "entities": [
+    {
+      "id": "11111111-0000-0000-0000-000000000001",
+      "type": "FOLDER",
+      "path": "src/",
+      "name": "src",
+      "content_hash": null
+    },
+    {
+      "id": "11111111-0000-0000-0000-000000000002",
+      "type": "FILE",
+      "path": "src/main.py",
+      "name": "main.py",
+      "content_hash": "hash_main_v3"
+    },
+    {
+      "id": "11111111-0000-0000-0000-000000000004",
+      "type": "FILE",
+      "path": "README.md",
+      "name": "README.md",
+      "content_hash": "hash_readme_v2"
+    },
+    {
+      "id": "33333333-0000-0000-0000-000000000001",
+      "type": "FOLDER",
+      "path": "src/services/",
+      "name": "services",
+      "content_hash": null
+    },
+    {
+      "id": "44444444-0000-0000-0000-000000000001",
+      "type": "FILE",
+      "path": "src/services/card_payment.py",
+      "name": "card_payment.py",
+      "content_hash": "hash_card_payment_v1"
+    },
+    {
+      "id": "44444444-0000-0000-0000-000000000002",
+      "type": "FILE",
+      "path": "src/services/bank_payment.py",
+      "name": "bank_payment.py",
+      "content_hash": "hash_bank_payment_v1"
+    },
+    {
+      "id": "55555555-0000-0000-0000-000000000001",
+      "type": "FOLDER",
+      "path": "src/core/",
+      "name": "core",
+      "content_hash": null
+    },
+    {
+      "id": "55555555-0000-0000-0000-000000000002",
+      "type": "FILE",
+      "path": "src/core/utils.py",
+      "name": "utils.py",
+      "content_hash": "hash_core_utils_v1"
+    },
+    {
+      "id": "55555555-0000-0000-0000-000000000003",
+      "type": "FILE",
+      "path": "src/core/formatting.py",
+      "name": "formatting.py",
+      "content_hash": "hash_formatting_v2"
+    }
+  ],
+  "contains": [
+    {
+      "parent": "11111111-0000-0000-0000-000000000001",
+      "child": "11111111-0000-0000-0000-000000000002"
+    },
+    {
+      "parent": "11111111-0000-0000-0000-000000000001",
+      "child": "33333333-0000-0000-0000-000000000001"
+    },
+    {
+      "parent": "11111111-0000-0000-0000-000000000001",
+      "child": "55555555-0000-0000-0000-000000000001"
+    },
+    {
+      "parent": "33333333-0000-0000-0000-000000000001",
+      "child": "44444444-0000-0000-0000-000000000001"
+    },
+    {
+      "parent": "33333333-0000-0000-0000-000000000001",
+      "child": "44444444-0000-0000-0000-000000000002"
+    },
+    {
+      "parent": "55555555-0000-0000-0000-000000000001",
+      "child": "55555555-0000-0000-0000-000000000002"
+    },
+    {
+      "parent": "55555555-0000-0000-0000-000000000001",
+      "child": "55555555-0000-0000-0000-000000000003"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "s2",
+  "label": "[a10b000] Add snapshot model",
+  "timestamp": "2026-08-17T02:01:30+05:30",
+  "parent_ids": [
+    "s1"
+  ],
+  "branch": "development",
+  "verbosity": "V1",
+  "entities": [
+    {
+      "id": "49630b98-9184-4274-9588-2a15a1079a89",
+      "type": "FOLDER",
+      "path": "/",
+      "name": "",
+      "content_hash": null
+    },
+    {
+      "id": "fc108d1e-8c67-4e50-90fa-d3a14fa25332",
+      "type": "FILE",
+      "path": "src/temporal_codebase/models/entity.py",
+      "name": "entity.py",
+      "content_hash": "ad18072622de3907096d91ef06f60950864e3327"
+    },
+    {
+      "id": "cac8e836-e604-41d9-99b8-81bb532b52dc",
+      "type": "FOLDER",
+      "path": "src/temporal_codebase/models/",
+      "name": "models",
+      "content_hash": null
+    },
+    {
+      "id": "c018c4b4-c59e-4133-9ccc-ca2680c98dfb",
+      "type": "FOLDER",
+      "path": "src/temporal_codebase/",
+      "name": "temporal_codebase",
+      "content_hash": null
+    },
+    {
+      "id": "f4c6ecc5-e80b-440a-9fea-22cf042ad2c0",
+      "type": "FOLDER",
+      "path": "src/",
+      "name": "src",
+      "content_hash": null
+    },
+    {
+      "id": "7edd64b8-c51a-42d9-93ac-4e617e0a3ebb",
+      "type": "FILE",
+      "path": "src/temporal_codebase/models/snapshot.py",
+      "name": "snapshot.py",
+      "content_hash": "9f92263fa3ee19a7333cc9433c13fbc7f71c64d2"
+    },
+    {
+      "id": "81f74301-90b1-4cf5-9d08-3f478896d67c",
+      "type": "FOLDER",
+      "path": "src/temporal_codebase/models/",
+      "name": "models",
+      "content_hash": null
+    },
+    {
+      "id": "c9374895-ba5e-49d4-9e29-a641e84e43fb",
+      "type": "FOLDER",
+      "path": "src/temporal_codebase/",
+      "name": "temporal_codebase",
+      "content_hash": null
+    },
+    {
+      "id": "940026e9-3119-4ac0-8438-289da2c1c89e",
+      "type": "FOLDER",
+      "path": "src/",
+      "name": "src",
+      "content_hash": null
+    }
+  ],
+  "contains": [
+    {
+      "parent": "cac8e836-e604-41d9-99b8-81bb532b52dc",
+      "child": "fc108d1e-8c67-4e50-90fa-d3a14fa25332"
+    },
+    {
+      "parent": "c018c4b4-c59e-4133-9ccc-ca2680c98dfb",
+      "child": "cac8e836-e604-41d9-99b8-81bb532b52dc"
+    },
+    {
+      "parent": "f4c6ecc5-e80b-440a-9fea-22cf042ad2c0",
+      "child": "c018c4b4-c59e-4133-9ccc-ca2680c98dfb"
+    },
+    {
+      "parent": "81f74301-90b1-4cf5-9d08-3f478896d67c",
+      "child": "7edd64b8-c51a-42d9-93ac-4e617e0a3ebb"
+    },
+    {
+      "parent": "c9374895-ba5e-49d4-9e29-a641e84e43fb",
+      "child": "81f74301-90b1-4cf5-9d08-3f478896d67c"
+    },
+    {
+      "parent": "940026e9-3119-4ac0-8438-289da2c1c89e",
+      "child": "c9374895-ba5e-49d4-9e29-a641e84e43fb"
+    }
+  ]
+}

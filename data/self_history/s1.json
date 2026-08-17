@@ -1,0 +1,59 @@
+{
+  "id": "s1",
+  "label": "[5a2b7a9] Initial commit of entity",
+  "timestamp": "2026-08-17T02:01:30+05:30",
+  "parent_ids": [],
+  "branch": "development",
+  "verbosity": "V1",
+  "entities": [
+    {
+      "id": "c332400e-6c27-455b-a917-f83bd234a9fc",
+      "type": "FOLDER",
+      "path": "/",
+      "name": "",
+      "content_hash": null
+    },
+    {
+      "id": "5299ca24-f526-4f25-8295-a949dff45206",
+      "type": "FILE",
+      "path": "src/temporal_codebase/models/entity.py",
+      "name": "entity.py",
+      "content_hash": "ad18072622de3907096d91ef06f60950864e3327"
+    },
+    {
+      "id": "29c7efa2-0095-40d8-a3c8-64b76d18aaca",
+      "type": "FOLDER",
+      "path": "src/temporal_codebase/models/",
+      "name": "models",
+      "content_hash": null
+    },
+    {
+      "id": "84030edb-637d-4dc6-ac8e-c5b3a49e6fa2",
+      "type": "FOLDER",
+      "path": "src/temporal_codebase/",
+      "name": "temporal_codebase",
+      "content_hash": null
+    },
+    {
+      "id": "de7138bf-2884-48ed-baa4-84f9c4687968",
+      "type": "FOLDER",
+      "path": "src/",
+      "name": "src",
+      "content_hash": null
+    }
+  ],
+  "contains": [
+    {
+      "parent": "29c7efa2-0095-40d8-a3c8-64b76d18aaca",
+      "child": "5299ca24-f526-4f25-8295-a949dff45206"
+    },
+    {
+      "parent": "84030edb-637d-4dc6-ac8e-c5b3a49e6fa2",
+      "child": "29c7efa2-0095-40d8-a3c8-64b76d18aaca"
+    },
+    {
+      "parent": "de7138bf-2884-48ed-baa4-84f9c4687968",
+      "child": "84030edb-637d-4dc6-ac8e-c5b3a49e6fa2"
+    }
+  ]
+}

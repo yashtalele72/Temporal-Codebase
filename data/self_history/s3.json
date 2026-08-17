@@ -1,0 +1,141 @@
+{
+  "id": "s3",
+  "label": "[e3fe5c3] Add flask server",
+  "timestamp": "2026-08-17T02:01:30+05:30",
+  "parent_ids": [
+    "s2"
+  ],
+  "branch": "development",
+  "verbosity": "V1",
+  "entities": [
+    {
+      "id": "7a3b4119-78cf-41d7-ac21-ff1c6866490e",
+      "type": "FOLDER",
+      "path": "/",
+      "name": "",
+      "content_hash": null
+    },
+    {
+      "id": "c8be2b28-032f-4ba8-98a0-f4468a96a227",
+      "type": "FILE",
+      "path": "src/temporal_codebase/models/entity.py",
+      "name": "entity.py",
+      "content_hash": "ad18072622de3907096d91ef06f60950864e3327"
+    },
+    {
+      "id": "a24b0aa2-92f8-4cba-b274-e0d3967b97ad",
+      "type": "FOLDER",
+      "path": "src/temporal_codebase/models/",
+      "name": "models",
+      "content_hash": null
+    },
+    {
+      "id": "79a41e8d-9b03-4115-a3b3-55742bdc76ef",
+      "type": "FOLDER",
+      "path": "src/temporal_codebase/",
+      "name": "temporal_codebase",
+      "content_hash": null
+    },
+    {
+      "id": "a172f7ae-8132-401d-87e3-8c8c5603ff74",
+      "type": "FOLDER",
+      "path": "src/",
+      "name": "src",
+      "content_hash": null
+    },
+    {
+      "id": "889952af-cb97-466a-bedf-bb741e939970",
+      "type": "FILE",
+      "path": "src/temporal_codebase/models/snapshot.py",
+      "name": "snapshot.py",
+      "content_hash": "9f92263fa3ee19a7333cc9433c13fbc7f71c64d2"
+    },
+    {
+      "id": "58979334-d404-4722-aec9-29b8d89a1a8d",
+      "type": "FOLDER",
+      "path": "src/temporal_codebase/models/",
+      "name": "models",
+      "content_hash": null
+    },
+    {
+      "id": "615ae9f9-6e69-4426-a26c-23a255b5382f",
+      "type": "FOLDER",
+      "path": "src/temporal_codebase/",
+      "name": "temporal_codebase",
+      "content_hash": null
+    },
+    {
+      "id": "37983521-0eec-4ba0-8d1a-2ad9145da373",
+      "type": "FOLDER",
+      "path": "src/",
+      "name": "src",
+      "content_hash": null
+    },
+    {
+      "id": "0e0a4ac5-5b9c-4ef8-a541-4e4d365d31d8",
+      "type": "FILE",
+      "path": "src/temporal_codebase/server/app.py",
+      "name": "app.py",
+      "content_hash": "b596edca895f3ef3bed144a9ec1579b5202a02c0"
+    },
+    {
+      "id": "2aaf3f32-c746-42ee-aefe-b07e9525ac7e",
+      "type": "FOLDER",
+      "path": "src/temporal_codebase/server/",
+      "name": "server",
+      "content_hash": null
+    },
+    {
+      "id": "d95447bd-3b79-410a-a45f-4e892dbabc9f",
+      "type": "FOLDER",
+      "path": "src/temporal_codebase/",
+      "name": "temporal_codebase",
+      "content_hash": null
+    },
+    {
+      "id": "9da19969-1596-4a1b-b6da-0b8015749e82",
+      "type": "FOLDER",
+      "path": "src/",
+      "name": "src",
+      "content_hash": null
+    }
+  ],
+  "contains": [
+    {
+      "parent": "a24b0aa2-92f8-4cba-b274-e0d3967b97ad",
+      "child": "c8be2b28-032f-4ba8-98a0-f4468a96a227"
+    },
+    {
+      "parent": "79a41e8d-9b03-4115-a3b3-55742bdc76ef",
+      "child": "a24b0aa2-92f8-4cba-b274-e0d3967b97ad"
+    },
+    {
+      "parent": "a172f7ae-8132-401d-87e3-8c8c5603ff74",
+      "child": "79a41e8d-9b03-4115-a3b3-55742bdc76ef"
+    },
+    {
+      "parent": "58979334-d404-4722-aec9-29b8d89a1a8d",
+      "child": "889952af-cb97-466a-bedf-bb741e939970"
+    },
+    {
+      "parent": "615ae9f9-6e69-4426-a26c-23a255b5382f",
+      "child": "58979334-d404-4722-aec9-29b8d89a1a8d"
+    },
+    {
+      "parent": "37983521-0eec-4ba0-8d1a-2ad9145da373",
+      "child": "615ae9f9-6e69-4426-a26c-23a255b5382f"
+    },
+    {
+      "parent": "2aaf3f32-c746-42ee-aefe-b07e9525ac7e",
+      "child": "0e0a4ac5-5b9c-4ef8-a541-4e4d365d31d8"
+    },
+    {
+      "parent": "d95447bd-3b79-410a-a45f-4e892dbabc9f",
+      "child": "2aaf3f32-c746-42ee-aefe-b07e9525ac7e"
+    },
+    {
+      "parent": "9da19969-1596-4a1b-b6da-0b8015749e82",
+      "child": "d95447bd-3b79-410a-a45f-4e892dbabc9f"
+    }
+  ]
+}

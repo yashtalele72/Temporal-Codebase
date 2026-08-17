@@ -1,0 +1,48 @@
+{
+  "id": "s1",
+  "label": "S1",
+  "timestamp": "2024-01-01T00:00:00Z",
+  "parent_ids": [],
+  "branch": "main",
+  "verbosity": "V1",
+  "entities": [
+    {
+      "id": "11111111-0000-0000-0000-000000000001",
+      "type": "FOLDER",
+      "path": "src/",
+      "name": "src",
+      "content_hash": null
+    },
+    {
+      "id": "11111111-0000-0000-0000-000000000002",
+      "type": "FILE",
+      "path": "src/main.py",
+      "name": "main.py",
+      "content_hash": "hash_main_v1"
+    },
+    {
+      "id": "11111111-0000-0000-0000-000000000003",
+      "type": "FILE",
+      "path": "src/utils.py",
+      "name": "utils.py",
+      "content_hash": "hash_utils_v1"
+    },
+    {
+      "id": "11111111-0000-0000-0000-000000000004",
+      "type": "FILE",
+      "path": "README.md",
+      "name": "README.md",
+      "content_hash": "hash_readme_v1"
+    }
+  ],
+  "contains": [
+    {
+      "parent": "11111111-0000-0000-0000-000000000001",
+      "child": "11111111-0000-0000-0000-000000000002"
+    },
+    {
+      "parent": "11111111-0000-0000-0000-000000000001",
+      "child": "11111111-0000-0000-0000-000000000003"
+    }
+  ]
+}

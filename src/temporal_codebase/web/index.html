@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temporal Codebase Evolution</title>
+  <meta name="description" content="Visual explorer for codebase evolution across snapshots — track entities, diffs, lineage, and bubbles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Header ──────────────────────────────────────────────────────── -->
+    <header id="header">
+      <div class="brand">
+        <div class="brand-glyph">⧖</div>
+        <div class="brand-text">
+          <span class="brand-name">Temporal</span>
+          <span class="brand-sub">Codebase Evolution</span>
+        </div>
+      </div>
+
+      <div id="timeline-container">
+        <div class="pagination-controls">
+          <button id="btn-prev-page" class="btn-icon" disabled>&larr; Prev</button>
+          <span id="pagination-label" class="badge badge-dim">Loading...</span>
+          <button id="btn-next-page" class="btn-icon" disabled>Next &rarr;</button>
+        </div>
+        <div id="timeline-scroll-area">
+          <svg id="timeline-svg" aria-label="Snapshot timeline"></svg>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-open-bubble" class="btn-accent" title="Define a Bubble to track across snapshots">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+          Define Bubble
+        </button>
+      </div>
+    </header>
+
+    <!-- ── Main layout ─────────────────────────────────────────────────── -->
+    <div id="main-layout">
+
+      <!-- Sidebar: file tree -->
+      <aside id="sidebar">
+        <div class="panel-header">
+          <span class="panel-title">File Tree</span>
+          <span id="tree-badge" class="badge badge-dim">—</span>
+        </div>
+        <div id="file-tree">
+          <div class="empty-state">
+            <div class="empty-icon">◎</div>
+            <p>Select a snapshot</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Content: tabs + panels -->
+      <main id="content">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="snapshot" role="tab">Snapshot</button>
+          <button class="tab" data-tab="diff" role="tab">Diff</button>
+          <button class="tab" data-tab="evolution" role="tab">Evolution</button>
+          <button class="tab" data-tab="lineage" role="tab">Lineage</button>
+          <button class="tab" data-tab="bubble" role="tab">Bubble</button>
+        </div>
+
+        <!-- Snapshot tab -->
+        <div id="tab-snapshot" class="tab-panel active">
+          <div class="view-toggle">
+            <button class="btn-toggle active" data-view="snapshot-list">List</button>
+            <button class="btn-toggle" data-view="snapshot-graph">Tree Graph</button>
+          </div>
+          
+          <div id="snapshot-list-view" class="view-container active">
+            <div class="empty-state-center">
+              <div class="empty-icon large">⊙</div>
+              <p>Click a snapshot on the timeline to explore it</p>
+            </div>
+          </div>
+          
+          <div id="snapshot-graph-view" class="view-container">
+            <svg id="svg-snapshot" class="graph-svg"></svg>
+          </div>
+        </div>
+
+        <!-- Diff tab -->
+        <div id="tab-diff" class="tab-panel">
+          <div class="diff-controls">
+            <div class="diff-selector">
+              <label>From</label>
+              <select id="diff-from" class="select"></select>
+            </div>
+            <div class="diff-arrow">→</div>
+            <div class="diff-selector">
+              <label>To</label>
+              <select id="diff-to" class="select"></select>
+            </div>
+            <button id="btn-run-diff" class="btn-secondary">Compare</button>
+            
+            <div class="view-toggle ml-auto">
+              <button class="btn-toggle active" data-view="diff-list">List</button>
+              <button class="btn-toggle" data-view="diff-graph">Graph</button>
+            </div>
+          </div>
+          
+          <div id="diff-list-view" class="view-container active">
+            <div id="diff-content" class="diff-content-inner">
+              <div class="empty-state-center">
+                <p>Choose two snapshots and click Compare</p>
+              </div>
+            </div>
+          </div>
+          
+          <div id="diff-graph-view" class="view-container">
+            <svg id="svg-diff" class="graph-svg"></svg>
+          </div>
+        </div>
+
+        <!-- Evolution tab -->
+        <div id="tab-evolution" class="tab-panel">
+          <div class="evolution-toolbar">
+            <span class="toolbar-label">Filter by transition</span>
+            <select id="evo-filter-from" class="select select-sm">
+              <option value="">All</option>
+            </select>
+            <span class="toolbar-arrow">→</span>
+            <select id="evo-filter-to" class="select select-sm">
+              <option value="">All</option>
+            </select>
+            <button id="btn-evo-filter" class="btn-ghost-sm">Apply</button>
+          </div>
+          <div id="evolution-feed"></div>
+        </div>
+
+        <!-- Lineage tab -->
+        <div id="tab-lineage" class="tab-panel">
+          <div id="lineage-scroll-area">
+            <svg id="svg-lineage" class="graph-svg"></svg>
+          </div>
+        </div>
+
+        <!-- Bubble tab -->
+        <div id="tab-bubble" class="tab-panel">
+          <div id="bubble-view">
+            <div class="empty-state-center">
+              <div class="empty-icon large">◉</div>
+              <p>No bubble tracked yet</p>
+              <button class="btn-accent mt-4" onclick="openBubbleModal()">Define a Bubble</button>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ── Bubble Modal ──────────────────────────────────────────────────── -->
+  <div id="bubble-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+          Define Bubble
+        </h2>
+        <button id="modal-close" class="btn-icon-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-description">
+          A Bubble is a persistent area of interest tracked across all snapshots via entity lineage.
+        </p>
+        <label class="field-label" for="bubble-name-input">Bubble Name</label>
+        <input id="bubble-name-input" type="text" class="input" placeholder="e.g. Payment" />
+        <label class="field-label" for="bubble-paths-input">
+          Seed Paths <span class="field-hint">(one per line — searched across all snapshots)</span>
+        </label>
+        <textarea id="bubble-paths-input" class="input textarea" placeholder="src/payment.py&#10;src/services/"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="btn-modal-cancel">Cancel</button>
+        <button class="btn-accent" id="btn-bubble-submit">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Track Bubble
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="spinner"></div>
+    <div id="loading-text" class="loading-text">Loading...</div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" crossorigin="anonymous"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

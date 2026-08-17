@@ -1,0 +1,81 @@
+{
+  "id": "s2",
+  "label": "S2",
+  "timestamp": "2024-01-08T00:00:00Z",
+  "parent_ids": ["s1"],
+  "branch": "main",
+  "verbosity": "V1",
+  "entities": [
+    {
+      "id": "11111111-0000-0000-0000-000000000001",
+      "type": "FOLDER",
+      "path": "src/",
+      "name": "src",
+      "content_hash": null
+    },
+    {
+      "id": "11111111-0000-0000-0000-000000000002",
+      "type": "FILE",
+      "path": "src/main.py",
+      "name": "main.py",
+      "content_hash": "hash_main_v1"
+    },
+    {
+      "id": "11111111-0000-0000-0000-000000000003",
+      "type": "FILE",
+      "path": "src/utils.py",
+      "name": "utils.py",
+      "content_hash": "hash_utils_v1"
+    },
+    {
+      "id": "11111111-0000-0000-0000-000000000004",
+      "type": "FILE",
+      "path": "README.md",
+      "name": "README.md",
+      "content_hash": "hash_readme_v1"
+    },
+    {
+      "id": "22222222-0000-0000-0000-000000000001",
+      "type": "FOLDER",
+      "path": "src/helpers/",
+      "name": "helpers",
+      "content_hash": null
+    },
+    {
+      "id": "22222222-0000-0000-0000-000000000002",
+      "type": "FILE",
+      "path": "src/helpers/formatting.py",
+      "name": "formatting.py",
+      "content_hash": "hash_formatting_v1"
+    },
+    {
+      "id": "22222222-0000-0000-0000-000000000003",
+      "type": "FILE",
+      "path": "src/payment.py",
+      "name": "payment.py",
+      "content_hash": "hash_payment_v1"
+    }
+  ],
+  "contains": [
+    {
+      "parent": "11111111-0000-0000-0000-000000000001",
+      "child": "11111111-0000-0000-0000-000000000002"
+    },
+    {
+      "parent": "11111111-0000-0000-0000-000000000001",
+      "child": "11111111-0000-0000-0000-000000000003"
+    },
+    {
+      "parent": "11111111-0000-0000-0000-000000000001",
+      "child": "22222222-0000-0000-0000-000000000001"
+    },
+    {
+      "parent": "11111111-0000-0000-0000-000000000001",
+      "child": "22222222-0000-0000-0000-000000000003"
+    },
+    {
+      "parent": "22222222-0000-0000-0000-000000000001",
+      "child": "22222222-0000-0000-0000-000000000002"
+    }
+  ]
+}
